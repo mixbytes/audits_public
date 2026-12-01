@@ -25,7 +25,7 @@ jobs:
       - name: Update reports list
         id: update_list
         run: |
-          (cd .scripts && npm ci)
+          (cd .scripts && npm ci --ignore-scripts)
           node .scripts/build_table.js
           echo "diff=$(git diff --quiet README.md; echo $?)" >> "$GITHUB_OUTPUT"
 
@@ -45,7 +45,7 @@ jobs:
     if: needs.build.outputs.diff == 1
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # push the regenerated README.md to master
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
