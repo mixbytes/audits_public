@@ -1,37 +1,68 @@
 name: Update report list
 
-on: push
+on:
+  push:
+    branches: [master]
+
+permissions: {}
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: read
+    outputs:
+      diff: ${{ steps.update_list.outputs.diff }}
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '14'
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
 
       - name: Update reports list
-        run: |
-          (cd .scripts && npm i)
-          node .scripts/build_table.js
-          echo "::set-output name=diff::$(git diff --quiet README.md; echo $?)"
         id: update_list
+        run: |
+          (cd .scripts && npm ci)
+          node .scripts/build_table.js
+          echo "diff=$(git diff --quiet README.md; echo $?)" >> "$GITHUB_OUTPUT"
 
       - name: Show diff
         if: steps.update_list.outputs.diff == 1
-        run: |
-            echo "There are new updates\n"
-            git diff --color README.md | cat
+        run: git diff --color README.md | cat
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.update_list.outputs.diff == 1
+        with:
+          name: readme
+          path: README.md
+          retention-days: 1
+
+  push:
+    needs: build
+    if: needs.build.outputs.diff == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: readme
+          path: ${{ runner.temp }}/readme
 
       - name: Push new readme
-        if: steps.update_list.outputs.diff == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          cp "$RUNNER_TEMP/readme/README.md" README.md
           git config --global user.name 'MixBytes audit'
           git config --global user.email 'mixbytes-audit@users.noreply.github.com'
           git add README.md
           git commit -m "Update reports list"
-          git push
-
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
