@@ -3,6 +3,7 @@ Security audit reports performed by the MixBytes team and released with client a
 
 | Client | Project | Category | Report | Date |
 |---|---|---|---|---|
+| Lido | Tech Sync Vote | ![Liquid Staking](https://img.shields.io/badge/Liquid%20Staking-%23424200) | [📄](https://github.com/mixbytes/audits_public/blob/master/Lido/Tech%20Sync%20Vote/Lido%20Tech%20Sync%20Vote%20Security%20Audit%20Report.pdf) | 2026.12.15 |
 | Resolv | Staking | ![Basis Trading](https://img.shields.io/badge/Basis%20Trading-%23424200) | [📄](https://github.com/mixbytes/audits_public/blob/master/Resolv/Staking/Resolv%20Staking%20Security%20Audit%20Report.pdf) | 2026.12.02 |
 | Gearbox Protocol | Price Feeds and Signature Degen NFT | ![Lending](https://img.shields.io/badge/Lending-%23424200) | [📄](https://github.com/mixbytes/audits_public/blob/master/Gearbox%20Protocol/Price%20Feeds%20and%20Signature%20Degen%20NFT/Gearbox%20Price%20Feeds%20and%20Signature%20Degen%20NFT.pdf) | 2026.11.19 |
 | Lido | ConsolidationMigrator | ![Liquid Staking](https://img.shields.io/badge/Liquid%20Staking-%23424200) | [📄](https://github.com/mixbytes/audits_public/blob/master/Lido/ConsolidationMigrator/Lido%20ConsolidationMigrator%20Deployment%20Verification%20Report.pdf) | 2026.11.16 |
